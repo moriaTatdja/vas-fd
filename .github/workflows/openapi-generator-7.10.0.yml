@@ -20,9 +20,9 @@ jobs:
           set -euo pipefail
           base='https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.10.0/openapi-generator-cli-7.10.0.jar'
           curl --fail --location --retry 3 --output openapi-generator-cli-7.10.0.jar "$base"
-          curl --fail --location --retry 3 --output openapi-generator-cli-7.10.0.jar.sha256 "$base.sha256"
-          printf '%s  %s\n' "$(cat openapi-generator-cli-7.10.0.jar.sha256)" openapi-generator-cli-7.10.0.jar | sha256sum --check --strict
-          java -jar openapi-generator-cli-7.10.0.jar version
+          curl --fail --location --retry 3 --output openapi-generator-cli-7.10.0.jar.sha1 "$base.sha1"
+          printf '%s  %s\n' "$(cat openapi-generator-cli-7.10.0.jar.sha1)" openapi-generator-cli-7.10.0.jar | sha1sum --check --strict
+          test "$(java -jar openapi-generator-cli-7.10.0.jar version)" = '7.10.0'
 
       - name: Upload pinned CLI
         uses: actions/upload-artifact@v4
