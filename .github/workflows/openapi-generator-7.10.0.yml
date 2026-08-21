@@ -1,0 +1,32 @@
+name: OpenAPI Generator 7.10.0 artifact
+
+on:
+  push:
+    paths:
+      - .github/workflows/openapi-generator-7.10.0.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download pinned CLI from Maven Central
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.10.0/openapi-generator-cli-7.10.0.jar'
+          curl --fail --location --retry 3 --output openapi-generator-cli-7.10.0.jar "$base"
+          curl --fail --location --retry 3 --output openapi-generator-cli-7.10.0.jar.sha256 "$base.sha256"
+          printf '%s  %s\n' "$(cat openapi-generator-cli-7.10.0.jar.sha256)" openapi-generator-cli-7.10.0.jar | sha256sum --check --strict
+          java -jar openapi-generator-cli-7.10.0.jar version
+
+      - name: Upload pinned CLI
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-generator-cli-7.10.0
+          path: openapi-generator-cli-7.10.0.jar
+          if-no-files-found: error
+          retention-days: 1
