@@ -1,0 +1,2 @@
+OpenAPI Generator CLI 7.10.0 artifact run for Mivent issue #299.
+Retry after switching Maven verification to the published SHA-1 sidecar.
