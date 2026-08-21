@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - .github/workflows/openapi-generator-7.10.0.yml
+  pull_request:
   workflow_dispatch:
 
 permissions:
